@@ -614,6 +614,110 @@ void testCase() {
     sort(a.begin(), a.end(), cmp);
     for (auto i : a) cout << i.first << " ";
 }
+// MERGE SORT
+void testCase() {
+    int n; cin >> n;
+    vector<int> a(n);
+    for (int &i : a) cin >> i;
+    sort(a.begin(), a.end());
+    for (int i : a) cout << i << " ";
+}
+// TIM KIEM 
+void testCase() {
+    int n, x;
+    cin >> n >> x;
+    vector<bool> dd(1e6 + 1, false);
+    for (int i = 0; i < n; ++i) {
+        int num; cin >> num;
+        dd[num] = true;
+    }
+    if (dd[x]) cout << 1;
+    else cout << -1;
+}
+// SAP XEP CHON
+void testCase() {
+    int n; cin >> n;
+    vector<int> a(n);
+    for (int &i : a) cin >> i;
+    
+    // Selection sort
+    for (int i = 0; i < n - 1; ++i) {
+        int index = i;
+        for (int j = i + 1; j < n; ++j) {
+            if (a[j] < a[index]) 
+                index = j;
+        }
+        swap(a[i], a[index]);
+        
+        cout << "Buoc " + to_string(i + 1) + ": ";
+        for (int j = 0; j < n; ++j) {
+            cout << a[j] << " ";
+        }
+        cout << endl;
+    }
+}
+// SAP XEP CHEN
+void testCase() {
+    int n; cin >> n;
+    vector<int> a(n);
+    for (int &i : a) cin >> i;
 
+    for (int i = 0; i < n; ++i) {
+        int j = i;
+        while (j > 0 && a[j] < a[j - 1]) {
+            swap(a[j], a[j - 1]);
+            j--;
+        }
+
+        cout << "Buoc " + to_string(i) + ": ";
+        for (int j = 0; j <= i; ++j) {
+            cout << a[j] << " ";
+        }
+        cout << endl;
+    }
+}
+// SAP XEP NOI BOT
+void testCase() {
+    int n; cin >> n;
+    vector<int> a(n);
+    for (int &i : a) cin >> i;
+
+    // bubble sort
+    for (int i = 1; i < n; ++i) {
+        bool is_sorted = true;
+        for (int j = 0; j < n - i; ++j) {
+            if (a[j] > a[j + 1]) {
+                swap(a[j], a[j + 1]);
+                is_sorted = false;
+            }
+        }
+        if (is_sorted) break;
+        
+        cout << "Buoc " + to_string(i) + ": ";
+        for (int j = 0; j < n; ++j) {
+            cout << a[j] << " ";
+        }
+        cout << endl;
+    }
+}
+    // SAP XEP DOI CHO 
+void testCase() {
+    int n; cin >> n;
+    vector<int> a(n);
+    for (int &i : a) cin >> i;
+
+    for (int i = 0; i < n - 1; ++i) {
+        for (int j = i + 1; j < n; ++j) {
+            if (a[j] < a[i])
+                swap(a[i], a[j]);
+        }
+        
+        cout << "Buoc " + to_string(i + 1) + ": ";
+        for (int j = 0; j < n; ++j) {
+            cout << a[j] << " ";
+        }
+        cout << endl;
+    }
+}
 }
    
