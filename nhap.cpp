@@ -1,5 +1,5 @@
 /*
-//THUAT TOAN SINH
+//THUAT TOAN SINH XAU NHI PHAN THUAN NGHICH
 int n;
 string s;
 
@@ -719,5 +719,60 @@ void testCase() {
         cout << endl;
     }
 }
+    // DAY CON TONG LON NHAT
+    int main() {
+    int n, u, v;
+    if (!(cin >> n >> u >> v)) return 0;
+    vector<long long> s(n + 1, 0);
+    for (int i = 1; i <= n; i++) {
+        long long a;
+        cin >> a;
+        s[i] = s[i-1] + a; 
+    }
+    deque<int> dq;
+    long long max_sum = -2e18;
+    for (int j = u; j <= n; j++) {
+        int k_new = j - u;
+        while (!dq.empty() && s[dq.back()] >= s[k_new]) {
+            dq.pop_back();
+        }
+        dq.push_back(k_new);
+        if (dq.front() < j - v) {
+            dq.pop_front();
+        }
+        max_sum = max(max_sum, s[j] - s[dq.front()]);
+    }
+    cout << max_sum << endl;
+    return 0;
 }
+    // SO PHAT LOC 
+    int n;
+string s;
+vector<string> res;
+
+void solve() {
+    if (s.front() == '8' && s.back() == '6' && s.find("88") == -1 && s.find("6666") == -1) {
+        res.push_back(s);
+    }
+}
+
+void Try(int i) {
+    for (int j = 0; j <= 1; ++j) {
+        if (j == 0) s[i] = '6';
+        else s[i] = '8';
+        if (i == n - 1) solve();
+        else Try( i + 1);
+    }
+}
+
+void testCase() {
+    cin >> n;
+    s.resize(n);
+    Try(0);
+    sort(res.begin(), res.end());
+    for (string i : res) {
+        cout << i << endl;
+    }
+}
+*/
    
